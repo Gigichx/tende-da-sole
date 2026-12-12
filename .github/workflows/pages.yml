@@ -69,10 +69,8 @@ jobs:
         run: |
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
 
-      - name: Attiva GitHub Pages
+      - name: Prepara GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Carica l'artefatto
         uses: actions/upload-pages-artifact@v3

@@ -13,7 +13,7 @@ Nessun meeting con il cliente: i contenuti sono segnaposto.
 | Dominio | Nessuno. Segnaposto: `https://tendedasole.it` |
 | Stack | Sito statico. Anteprima su GitHub Pages. Nessun backend. |
 | Form / admin | Solo form contatti, non ancora collegato |
-| Anteprima | GitHub Pages, action `.github/workflows/pages.yml` a ogni push su `main` |
+| Anteprima | https://gigichx.github.io/tende-da-sole/ — GitHub Pages, action `.github/workflows/pages.yml` a ogni push su `main` |
 
 ## Architettura
 
@@ -42,7 +42,8 @@ DOMANDE-CLIENTE-stampa.pdf    PDF A4 da stampare (generato dall'HTML)
 - **D4** — Immagini generate per la bozza, non foto reali. Vanno sostituite con le foto del cliente prima della pubblicazione.
 - **D5** — JSON-LD con soli dati certi: nome e URL. Niente telefono, indirizzo o orari inventati.
 
-- **D6** — Niente Cloudflare. L'anteprima per il cliente è su GitHub Pages, attivata dalla action `pages.yml`. La action blocca i motori di ricerca con `robots.txt` `Disallow: /`. Il passaggio online si decide dopo il meeting.
+- **D6** — Niente Cloudflare. L'anteprima per il cliente è su GitHub Pages, pubblicata dalla action `pages.yml`. La action blocca i motori di ricerca con `robots.txt` `Disallow: /`. Il passaggio online si decide dopo il meeting.
+- **D8** — Il repository è pubblico: GitHub Pages su un repository privato richiede un piano a pagamento. Pages va attivato una volta (`build_type: workflow`), non dalla action: `configure-pages` non riesce a creare il sito con il token della action.
 - **D7** — I link del sito sono relativi (`assets/...`, `../assets/...`), perché l'anteprima vive in una sottocartella. Canonical, `og:url`, sitemap e `robots.txt` restano assoluti sul dominio del cliente.
 
 ## Cose aperte

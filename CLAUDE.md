@@ -33,7 +33,7 @@ DOMANDE-CLIENTE-stampa.pdf    PDF A4 da stampare (generato dall'HTML)
 
 ## Decisioni registrate
 
-- **D0** — Dove va il progetto: da ora ogni progetto nuovo nasce in `/Users/luigi/Desktop/Progetti/<nome-progetto>/`. Questo progetto è stato creato prima della regola, quindi resta qui. Regola scritta nella skill `new-client-project`.
+- **D0** — Dove va il progetto: da ora ogni progetto nuovo nasce in `/Users/luigi/Desktop/Progetti/<nome-progetto>/`. Questo progetto è stato creato prima della regola e poi spostato lì il 12/12/2026. Regola scritta nella skill `new-client-project`.
 
 - **D1** — Dominio non scelto: canonical, `og:url`, sitemap e `robots.txt` usano `https://tendedasole.it`. Al momento della scelta vanno cambiati in tutti e quattro i file.
 - **D2** — Il form contatti è grafico. Invia a `/api/contatti` e il JavaScript mostra un avviso di bozza. Prima di pubblicare serve una Function Pages con invio email o un servizio esterno.

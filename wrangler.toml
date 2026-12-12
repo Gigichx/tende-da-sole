@@ -1,0 +1,5 @@
+# Progetto Cloudflare Pages. Nessun binding: per ora il sito è statico.
+# Quando servirà il backend del form, aggiungi qui il binding Functions e D1.
+name = "tende-da-sole"
+compatibility_date = "2026-12-12"
+pages_build_output_dir = "."

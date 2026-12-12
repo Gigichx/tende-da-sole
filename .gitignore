@@ -1,0 +1,19 @@
+# Segreti e configurazione locale
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# Dipendenze e output di build
+node_modules/
+.deploy/
+_site/
+
+# Screenshot temporanei di anteprima
+admin-*.png
+carosello-*.png
+preview-*.png
+production-*.png
+.preview-shots/
+
+# Sistema
+.DS_Store

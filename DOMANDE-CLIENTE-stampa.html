@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Domande per il meeting — Tende da sole</title>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.4;
+    color: #111;
+    margin: 0 auto;
+  }
+  .sheet { max-width: 190mm; margin: 0 auto; padding: 10mm 0; }
+  h1 { font-size: 17pt; margin: 0 0 2mm; letter-spacing: -.01em; }
+  .sub { font-size: 9.5pt; color: #444; margin: 0 0 6mm; }
+  h2 {
+    font-size: 12pt;
+    margin: 7mm 0 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1.2pt solid #111;
+    break-after: avoid;
+  }
+  h2 .tag {
+    font-size: 7.5pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border: 1pt solid #111;
+    padding: .6mm 1.6mm;
+    margin-left: 2mm;
+    vertical-align: 1mm;
+  }
+  .note { font-size: 9pt; color: #333; margin: 0 0 3mm; }
+
+  /* Intestazione da compilare */
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm 8mm;
+    margin: 0 0 7mm;
+    font-size: 9.5pt;
+  }
+  .meta div { display: flex; align-items: flex-end; gap: 2mm; }
+  .meta span { white-space: nowrap; color: #333; }
+  .meta i { flex: 1; border-bottom: .8pt solid #666; height: 5mm; }
+
+  /* Domanda + casella */
+  .q {
+    display: grid;
+    grid-template-columns: 4.5mm 1fr;
+    gap: 2mm;
+    margin: 0 0 2.5mm;
+    break-inside: avoid;
+  }
+  .cb {
+    width: 3.6mm; height: 3.6mm;
+    border: .9pt solid #111;
+    margin-top: .9mm;
+  }
+  .q p { margin: 0; }
+  .hint { font-size: 8.8pt; color: #555; display: block; }
+
+  /* Righe per la risposta */
+  .ruled {
+    height: calc(var(--n, 2) * 6.6mm);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 6.1mm,
+      #b9b9b9 6.1mm,
+      #b9b9b9 6.4mm
+    );
+    margin-top: 1mm;
+  }
+  .box {
+    border: .8pt solid #666;
+    height: 22mm;
+    margin: 2mm 0 4mm;
+  }
+
+  ol.num { margin: 0; padding-left: 5mm; }
+  ol.num li { margin-bottom: 2.5mm; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 2mm; }
+  th, td { border: .6pt solid #999; padding: 1.6mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #eee; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .04em; }
+  td.fill { width: 30%; }
+
+  .block { break-inside: avoid; }
+  hr.sep { border: 0; border-top: .8pt solid #ccc; margin: 6mm 0 0; }
+
+  @page { size: A4; margin: 14mm 12mm 14mm 12mm; }
+  @media print {
+    .sheet { max-width: none; padding: 0; }
+    a { color: #111; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <h1>Domande per il meeting con il cliente</h1>
+  <p class="sub">Tende da sole — modulo da compilare a mano. Una casella per ogni voce: spunta quando hai la risposta.</p>
+
+  <div class="meta">
+    <div><span>Cliente</span><i></i></div>
+    <div><span>Data</span><i></i></div>
+    <div><span>Con chi</span><i></i></div>
+    <div><span>Chi compila</span><i></i></div>
+  </div>
+
+  <h2>0. Prima del meeting</h2>
+  <p class="note">Manda tre richieste prima dell'incontro, così il cliente arriva preparato. Spiega che la bozza usa foto e testi segnaposto.</p>
+
+  <div class="q"><span class="cb"></span><div><p>Logo in vettoriale (SVG, AI, EPS) e colori aziendali.</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>6-10 foto reali di lavori fatti (file originali, non da WhatsApp).</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Conferma di chi risponde alle richieste che arrivano dal sito.</p><div class="ruled" style="--n:1"></div></div></div>
+
+  <h2>1. L'attività <span class="tag">Fondamentale</span></h2>
+
+  <div class="q"><span class="cb"></span><div><p>Ragione sociale esatta e insegna commerciale. Coincidono?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Anno di fondazione.</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Sede legale, sede operativa e showroom. Quale indirizzo va mostrato sul sito?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Zona servita: comuni, provincia, raggio in km. Dove il sopralluogo è gratuito e dove no?</p><div class="ruled" style="--n:3"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Quante persone lavorano in azienda. Chi risponde al telefono e alle email?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Tre motivi concreti per cui un cliente sceglie loro invece di un concorrente.<span class="hint">Non "qualità e serietà": fatti, tempi, garanzia, assistenza.</span></p><div class="ruled" style="--n:4"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Chi sono i concorrenti più forti in zona. Come si presentano online?</p><div class="ruled" style="--n:2"></div></div></div>
+
+  <h2>2. Prodotti e servizi <span class="tag">Fondamentale</span></h2>
+
+  <div class="q"><span class="cb"></span><div><p>Quali linee trattano.</p><span class="hint">tende a bracci, cappottine, tende a caduta, pergotende, tende da interno, zanzariere, screen, tendalini, gazebo, verande.</span><div class="ruled" style="--n:3"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Fanno anche: motorizzazioni, domotica, sensori vento e sole, manutenzione, riparazioni, sostituzione tessuti?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Marche e tessuti da citare. Ci sono vincoli di comunicazione dei fornitori?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Lavorano per privati, aziende, condomini, hotel? In che percentuale?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Il sopralluogo è gratuito? Il preventivo è gratuito?</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Vogliono mostrare prezzi o fasce di prezzo sul sito?<span class="hint">Di solito no: chiedi conferma.</span></p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Fanno pratiche comunali per le tende (comunicazione, autorizzazione in area vincolata)? È un servizio da scrivere sul sito?</p><div class="ruled" style="--n:2"></div></div></div>
+
+  <h2>3. Dati legali per la privacy <span class="tag">Fondamentale</span></h2>
+  <p class="note">Senza questi dati non si può pubblicare il form.</p>
+
+  <div class="q"><span class="cb"></span><div><p>Ragione sociale completa, P.IVA, codice REA, PEC, sede legale.</p><div class="ruled" style="--n:3"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Titolare del trattamento: la società o una persona fisica?</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Email e telefono ufficiali per le richieste privacy.</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Provider di posta e di hosting attuali. Il sito userà Cloudflare.</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Per quanto tempo vogliono conservare le richieste.<span class="hint">Proposta: 24 mesi.</span></p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Vogliono newsletter o comunicazioni commerciali? Se sì, serve un consenso separato.</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Hanno già una privacy policy per preventivi e clienti? Si possono riusare le parti comuni.</p><div class="ruled" style="--n:2"></div></div></div>
+
+  <h2>4. Dominio, email e accessi <span class="tag">Fondamentale</span></h2>
+  <p class="note">Serve per pubblicare.</p>
+
+  <div class="q"><span class="cb"></span><div><p>Hanno già un dominio? Quale? Chi lo gestisce (registrar, agenzia, "il cugino")?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Hanno un sito attuale? Va sostituito? Ci sono URL da redirigere?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Le email aziendali usano lo stesso dominio? Se cambiamo i DNS, chi le configura?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Hanno accesso a DNS, hosting, Google Business Profile? Ce li passano o gestiamo noi?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Vogliono un dominio nuovo?<span class="hint">Proponi .it e verifica la disponibilità prima del meeting.</span></p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Il nome "Tende da sole" è provvisorio: con che nome vogliono comparire online?</p><div class="ruled" style="--n:1"></div></div></div>
+
+  <h2>5. Form contatti e gestione delle richieste <span class="tag">Fondamentale</span></h2>
+
+  <div class="q"><span class="cb"></span><div><p>Dove devono arrivare le richieste? Un indirizzo email, più destinatari, WhatsApp?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Chi risponde e in quanto tempo?<span class="hint">Metti sul sito una promessa solo se è vera.</span></p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Quali campi servono: tipo di tenda, misure, comune, foto da allegare, quando vogliono installare?</p><div class="ruled" style="--n:3"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Vogliono ricevere gli allegati per email o vedere le richieste in un pannello?</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Consenso marketing separato: sì o no?</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Antispam: va bene un captcha invisibile (Cloudflare Turnstile) o preferiscono il classico "non sono un robot"?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Cosa non deve arrivare (spam, fornitori, curriculum)?</p><div class="ruled" style="--n:2"></div></div></div>
+
+  <h2>6. Contenuti e foto <span class="tag">Fondamentale</span></h2>
+  <p class="note">Serve per la bozza.</p>
+
+  <div class="q"><span class="cb"></span><div><p>Foto reali: quante, chi le scatta, in che formato. Servono gli originali, non le copie da WhatsApp.</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Le foto mostrano case private? Serve un'autorizzazione scritta del cliente per ogni foto.</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Logo in vettoriale. Se non c'è, facciamo un logotipo tipografico.</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Testi già scritti? Cataloghi dei fornitori: attenzione al copyright, si parafrasano.</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Recensioni Google: link, quante, si possono citare?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Certificazioni, assicurazioni, patentini, premi: documenti da mostrare?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Due o tre lavori di cui sono orgogliosi: comune, tipo di intervento, prima/dopo.</p><div class="ruled" style="--n:4"></div></div></div>
+
+  <h2>7. SEO locale</h2>
+  <p class="note">Importante, si può fare dopo il meeting.</p>
+
+  <div class="q"><span class="cb"></span><div><p>Hanno un profilo Google Business? È verificato? Chi lo gestisce?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Su quali comuni vogliono posizionarsi?<span class="hint">Massimo 5 o 6, altrimenti ci si disperde.</span></p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Come cercano i loro clienti: "tende da sole + città", "pergotende + provincia", "riparazione tende"?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Hanno Search Console o Analytics? Ci danno accesso?</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Una pagina per ogni servizio o una sola pagina?<span class="hint">Consiglio: una pagina per servizio, solo con contenuti veri.</span></p><div class="ruled" style="--n:1"></div></div></div>
+
+  <h2>8. Design e tono di voce</h2>
+
+  <div class="q"><span class="cb"></span><div><p>Due o tre siti che gli piacciono e due che non gli piacciono, con il perché.</p><div class="ruled" style="--n:3"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Colori del logo, dell'insegna e dei furgoni.</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Tono: artigianale e vicino, oppure tecnico e premium?</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Vogliono offerte o promozioni stagionali sul sito?</p><div class="ruled" style="--n:1"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Lingua: solo italiano o anche inglese o tedesco (zona turistica)?</p><div class="ruled" style="--n:1"></div></div></div>
+
+  <h2>9. Progetto, budget e tempi</h2>
+
+  <div class="q"><span class="cb"></span><div><p>Budget indicativo e tempi desiderati.</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Chi approva la bozza? Quante revisioni sono incluse?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Chi aggiorna il sito dopo la consegna? Servono testi da parte loro o un'area admin?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Manutenzione e assistenza: cosa è incluso, cosa si paga a parte?</p><div class="ruled" style="--n:2"></div></div></div>
+  <div class="q"><span class="cb"></span><div><p>Fatturazione, acconto, contratto.</p><div class="ruled" style="--n:1"></div></div></div>
+
+  <h2>Le 6 risposte che sbloccano la bozza</h2>
+  <ol class="num">
+    <li>Ragione sociale, P.IVA e indirizzo pubblico <span class="hint">→ privacy, footer</span></li>
+    <li>Foto reali, almeno 6 <span class="hint">→ hero, servizi, realizzazioni</span></li>
+    <li>Zona servita <span class="hint">→ testi, FAQ, SEO locale</span></li>
+    <li>Email che riceve le richieste <span class="hint">→ form contatti</span></li>
+    <li>Dominio e accesso DNS <span class="hint">→ pubblicazione</span></li>
+    <li>Logo e colori <span class="hint">→ grafica definitiva</span></li>
+  </ol>
+
+  <h2>Cosa è segnaposto nella bozza di oggi</h2>
+  <table>
+    <thead>
+      <tr><th>Elemento</th><th>Dove</th><th>Cosa serve</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Nome "Tende da sole"</td><td>Header, footer, JSON-LD</td><td class="fill"></td></tr>
+      <tr><td>Testi dei servizi</td><td>Home, sezione Servizi</td><td class="fill"></td></tr>
+      <tr><td>Anni, installazioni, comuni</td><td>Home, sezione Azienda</td><td class="fill"></td></tr>
+      <tr><td>Telefono, email, sede, orari</td><td>Home, contatti e footer</td><td class="fill"></td></tr>
+      <tr><td>P.IVA, REA, PEC</td><td>Footer e privacy</td><td class="fill"></td></tr>
+      <tr><td>Foto</td><td>Tutte le sezioni</td><td class="fill"></td></tr>
+      <tr><td>Dominio <code>tendedasole.it</code></td><td>canonical, og:url, sitemap, robots</td><td class="fill"></td></tr>
+      <tr><td>Form</td><td>Sezione Contatti</td><td class="fill"></td></tr>
+      <tr><td>Privacy policy</td><td><code>/privacy/</code></td><td class="fill"></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Note del meeting</h2>
+  <div class="box"></div>
+  <div class="box"></div>
+  <div class="box"></div>
+
+  <h2>Da fare dopo il meeting</h2>
+  <div class="q"><span class="cb"></span><div><p>Compila le risposte in <code>DOMANDE-CLIENTE.md</code>, così restano scritte.</p></div></div>
+  <div class="q"><span class="cb"></span><div><p>Aggiorna <code>CLAUDE.md</code> con i dati confermati.</p></div></div>
+  <div class="q"><span class="cb"></span><div><p>Sostituisci i segnaposto nel sito e alza la versione cache <code>?v=</code>.</p></div></div>
+
+</div>
+</body>
+</html>

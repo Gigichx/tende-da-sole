@@ -37,6 +37,7 @@ rsync -a "$ROOT/" "$OUT/" \
   --exclude 'CLAUDE.md' \
   --exclude 'AGENTS.md' \
   --exclude 'DOMANDE-CLIENTE.md' \
+  --exclude 'DOMANDE-CLIENTE-*' \
   --exclude '.agents' \
   --exclude '.claude' \
   --exclude 'skills-lock.json' \

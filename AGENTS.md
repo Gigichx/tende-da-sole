@@ -31,15 +31,21 @@ Alza `N` a ogni modifica di `assets/css/style.css` o `assets/js/main.js`.
 
 ## Segreti
 
-- Mai in chat, mai nel repository. Solo in `.dev.vars` (locale, ignorato da git) o nei secret di GitHub.
-- Il deploy usa `CLOUDFLARE_API_TOKEN` (secret) e `CLOUDFLARE_ACCOUNT_ID` (variabile del repository).
+Mai in chat, mai nel repository. Solo in `.dev.vars` (locale, ignorato da git) o nei secret di GitHub.
 
-## Deploy
+## Anteprima online
 
-`npm run deploy` pubblica solo gli asset del sito. Le esclusioni sono in `scripts/deploy.sh`:
-non aggiungerle a mano, prima si aggiornano i modelli in `.agents/skills/new-client-project/assets/`.
+GitHub Pages pubblica il sito a ogni push su `main`, con la action `.github/workflows/pages.yml`.
+L'indirizzo è `https://gigichx.github.io/tende-da-sole/`.
+
+Regole:
+
+- Niente Cloudflare in questa fase: non creare `wrangler.toml`, non usare token Cloudflare.
+- I link nel sito sono relativi, perché l'anteprima vive in una sottocartella.
+- La action sostituisce `robots.txt` con `Disallow: /`: l'anteprima non si indicizza.
+- Le esclusioni di pubblicazione sono in `.github/workflows/pages.yml`: prima si aggiorna il modello in `.agents/skills/new-client-project/assets/pages.yml`, poi si copia.
 
 ## Limiti attuali
 
-- Il form contatti **non invia** nulla: è solo grafica. Serve una Function Pages o un servizio esterno.
+- Il form contatti **non invia** nulla: è solo grafica. Serve un piccolo backend o un servizio esterno.
 - Il dominio `https://tendedasole.it` è un segnaposto in canonical, `og:url`, sitemap e `robots.txt`.

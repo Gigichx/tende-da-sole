@@ -1,0 +1,91 @@
+# Copia questo file in .github/workflows/pages.yml del nuovo progetto.
+# Anteprima del sito su GitHub Pages: nessun Cloudflare, nessun token da configurare.
+name: Anteprima su GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: |
+          if [ -d tests ]; then node --test tests/*.test.mjs; else echo "Nessun test."; fi
+
+      - name: Prepara i file del sito
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.gitignore' \
+            --exclude '_site' \
+            --exclude '.preview-shots' \
+            --exclude '.cloud-attachments' \
+            --exclude 'tests' \
+            --exclude 'scripts' \
+            --exclude 'node_modules' \
+            --exclude '.dev.vars' \
+            --exclude '.dev.vars.*' \
+            --exclude 'package.json' \
+            --exclude 'package-lock.json' \
+            --exclude 'README.md' \
+            --exclude 'CLAUDE.md' \
+            --exclude 'AGENTS.md' \
+            --exclude 'DOMANDE-CLIENTE*' \
+            --exclude '.agents' \
+            --exclude '.claude' \
+            --exclude 'skills-lock.json' \
+            --exclude 'NOTICE.md' \
+            --exclude 'LICENSE-*' \
+            --exclude '.assetsignore' \
+            --exclude 'admin-*.png' \
+            --exclude 'carosello-*.png' \
+            --exclude 'preview-*.png' \
+            --exclude 'production-*.png'
+
+      - name: Blocca i motori di ricerca sull'anteprima
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+
+      - name: Attiva GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Carica l'artefatto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pubblica
+        id: deployment
+        uses: actions/deploy-pages@v4

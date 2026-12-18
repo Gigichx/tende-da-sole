@@ -4,6 +4,7 @@
 
 # Dipendenze e output di build
 node_modules/
+dist/
 _site/
 
 # Screenshot temporanei di anteprima

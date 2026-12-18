@@ -1,4 +1,3 @@
-# Copia questo file in .github/workflows/pages.yml del nuovo progetto.
 # Anteprima del sito su GitHub Pages: nessun Cloudflare, nessun token da configurare.
 name: Anteprima su GitHub Pages
 
@@ -28,46 +27,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - name: Installa le dipendenze
+        run: npm ci
 
       - name: Test
-        run: |
-          if [ -d tests ]; then node --test tests/*.test.mjs; else echo "Nessun test."; fi
+        run: npm test
 
-      - name: Prepara i file del sito
-        run: |
-          mkdir -p _site
-          rsync -a ./ _site/ \
-            --exclude '.git' \
-            --exclude '.github' \
-            --exclude '.gitignore' \
-            --exclude '_site' \
-            --exclude '.preview-shots' \
-            --exclude '.cloud-attachments' \
-            --exclude 'tests' \
-            --exclude 'scripts' \
-            --exclude 'node_modules' \
-            --exclude '.dev.vars' \
-            --exclude '.dev.vars.*' \
-            --exclude 'package.json' \
-            --exclude 'package-lock.json' \
-            --exclude 'README.md' \
-            --exclude 'CLAUDE.md' \
-            --exclude 'AGENTS.md' \
-            --exclude 'DOMANDE-CLIENTE*' \
-            --exclude '.agents' \
-            --exclude '.claude' \
-            --exclude 'skills-lock.json' \
-            --exclude 'NOTICE.md' \
-            --exclude 'LICENSE-*' \
-            --exclude '.assetsignore' \
-            --exclude 'admin-*.png' \
-            --exclude 'carosello-*.png' \
-            --exclude 'preview-*.png' \
-            --exclude 'production-*.png'
+      - name: Build
+        run: npm run build
 
       - name: Blocca i motori di ricerca sull'anteprima
         run: |
-          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
 
       - name: Prepara GitHub Pages
         uses: actions/configure-pages@v5
@@ -75,7 +48,7 @@ jobs:
       - name: Carica l'artefatto
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build

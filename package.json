@@ -1,10 +1,23 @@
 {
   "name": "tende-da-sole",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "python3 -m http.server 8788 --bind 127.0.0.1",
+    "dev": "vite --port 8788 --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --port 8788 --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.19",
+    "vite": "^5.4.11"
   }
 }

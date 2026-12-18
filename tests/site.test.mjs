@@ -7,8 +7,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = "https://tendedasole.it";
 const read = (file) => readFileSync(join(ROOT, file), "utf8");
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-const sitemap = read("sitemap.xml");
+const sitemap = read("public/sitemap.xml");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
 const pages = urls.map((url) => ({
@@ -30,22 +31,53 @@ test("sitemap: lastmod in formato ISO", () => {
 });
 
 test("robots.txt: riga Sitemap assoluta", () => {
-  assert.match(read("robots.txt"), new RegExp(`^Sitemap: ${BASE}/sitemap\\.xml$`, "m"));
+  assert.match(read("public/robots.txt"), new RegExp(`^Sitemap: ${BASE}/sitemap\\.xml$`, "m"));
 });
 
 for (const page of pages) {
-  test(`${page.file}: canonical, og:url e versione cache`, () => {
+  test(`${page.file}: canonical, og:url e meta base`, () => {
     const html = read(page.file);
 
-    assert.match(html, new RegExp(`<link rel="canonical" href="${page.url}"`), "canonical errato");
-    assert.match(html, new RegExp(`<meta property="og:url" content="${page.url}"`), "og:url errato");
+    assert.match(
+      html,
+      new RegExp(`<link rel="canonical" href="${escapeRegExp(page.url)}"`),
+      "canonical errato"
+    );
+    assert.match(
+      html,
+      new RegExp(`<meta property="og:url" content="${escapeRegExp(page.url)}"`),
+      "og:url errato"
+    );
     assert.match(html, /<html lang="it">/);
     assert.match(html, /<meta name="description" content="[^"]{50,}/);
-
-    for (const asset of ["assets/css/style.css", "assets/js/main.js"]) {
-      const versions = [...html.matchAll(new RegExp(`${asset.replace(/[./]/g, "\\$&")}\\?v=([\\w-]+)`, "g"))];
-      assert.equal(versions.length, 1, `${asset} deve avere esattamente un ?v=`);
-      assert.equal(versions[0][1], "20261212-1", `versione cache diversa per ${asset}`);
-    }
+    assert.doesNotMatch(html, /\?v=/, "niente cache ?v=: usa gli hash di Vite");
+    assert.doesNotMatch(html, /assets\/css\/style\.css/);
+    assert.doesNotMatch(html, /assets\/js\/main\.js/);
   });
 }
+
+test("index.html: entry React di Vite", () => {
+  const html = read("index.html");
+  assert.match(html, /<div id="root"><\/div>/);
+  assert.match(html, /<script type="module" src="\/src\/main\.jsx">/);
+});
+
+test("file statici presenti in public/", () => {
+  for (const file of [
+    "public/img/hero.jpg",
+    "public/img/pergotenda.jpg",
+    "public/img/tenda-interno.jpg",
+    "public/img/zanzariera.jpg",
+    "public/favicon.svg",
+    "public/robots.txt",
+    "public/sitemap.xml",
+  ]) {
+    assert.ok(existsSync(join(ROOT, file)), `manca ${file}`);
+  }
+});
+
+test("nessun riferimento a Cloudflare nelle pagine", () => {
+  for (const file of ["index.html", "privacy/index.html"]) {
+    assert.doesNotMatch(read(file), /cloudflare/i, `${file} cita Cloudflare`);
+  }
+});
